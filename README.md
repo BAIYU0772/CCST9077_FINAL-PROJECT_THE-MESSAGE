@@ -5,9 +5,32 @@ A short bilingual interactive story about quantum communication, quantum measure
 《消息》是一部关于量子通信、量子测量，以及“物理信号”与“人为解释”之间区别的中英双语互动叙事游戏。
 
 ---
+# Note on Git history/ 关于git迭代历史
+
+This repository was initialised at the final integration stage.
+Earlier iterations are preserved in `ai_chat_history/`:
+
+- DeepSeek Harness export
+- ChatGPT conversation links
+- Doubao image-generation records
+- Translation records
+
+No Git history was rewritten or backdated.
+The root commit `5db76ca` represents the submitted build.
+
+由于个人疏忽，我直到提交前才使用 Git。
+更早的迭代记录保留在 `ai_chat_history/` 中：
+
+- DeepSeek Harness 导出记录
+- ChatGPT 对话链接
+- 豆包图像生成记录
+- 翻译记录
+
+Git 历史未被改写，也未回填日期。根提交 `5db76ca` 即提交的正式版本（submitted build）。
+
 
 ## Run / 运行
-Extract the zip file instead of clinking it directly.
+Extract the zip file instead of clicking it directly.
 先解压zip文件夹，然后点进解压好的独立的文件夹里的html文件。
 
 Open the game by double-clicking:
