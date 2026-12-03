@@ -1,0 +1,530 @@
+﻿id,source,kind,zh,en
+T0001,game.js:35,js-string,旁白,
+T0002,game.js:35,js-string,城市里一个平静的深夜。,
+T0003,game.js:36,js-string,雨丝落在玻璃上，划出如流星般的亮痕。桌上的终端亮起一圈柔和的绿光。,
+T0004,game.js:37,js-string,系统,
+T0005,game.js:37,js-string,收到传输  /  来源：露西,
+T0006,game.js:38,js-string,消息已加密。使用 BB84 协议。,
+T0007,game.js:39,js-string,你,
+T0008,game.js:39,js-string,露西发来的消息……,
+T0009,game.js:40,js-string,好吧。让我看看你发了什么。,
+T0010,game.js:45,js-string,BB84 的轮廓,
+T0011,game.js:46,js-string,一个量子密钥分发协议——不是量子聊天软件。,
+T0012,game.js:47,js-string,"<p>BB84 让两个人——露西和主角——协商出一把随机的秘密密钥。量子信道传输的是<strong>密钥材料</strong>，在理想描述中由单光子编码。它不传输消息本身。</p><ul><li>露西为每个量子比特随机选择一个比特值和两种基之一。</li><li>你在不知道她用了哪种基的情况下，为每个量子比特选择测量基。</li><li>你们公开比对基——绝不公开比特值——只保留基相同的位置。</li><li>从保留下来的比特中抽取样本，公开并估计误码率。</li><li>如果检查通过，剩余比特用于生成密钥。</li><li>消息本身是普通的经典密文，用这把密钥加密。</li></ul><div class=""note-takeaway""><b>重点</b>“我爱你”不是以一串量子比特发送的。量子比特产生密钥；密钥解密一条经典消息。</div>",
+T0013,game.js:51,js-string,量子测量,
+T0014,game.js:52,js-string,量子比特身上没有写着“我是哪个比特”的标签。测量方式决定了你能得到什么。,
+T0015,game.js:53,js-string,"<p>露西用两种基之一准备每个量子比特：</p><ul><li><strong>Z（直角基）</strong>：↑ = 0，→ = 1</li><li><strong>X（对角基）</strong>：↗ = 0，↘ = 1</li></ul><p>如果你用和露西相同的基测量，在无噪声信道上结果是确定的。如果你选了另一种基，结果就是随机的。同一个基内的两个态彼此正交；不同基之间的态是非正交的。</p><p>没有任何一次测量能确定地区分全部四个 BB84 态。这就是为什么在不知道露西的基时，你不能直接“读出”她的比特。</p><div class=""note-takeaway""><b>在游戏中</b>每次点击测量一个到达的量子态。游戏没有偷偷查看露西的基。</div>",
+T0016,game.js:54,js-string,0/1 与箭头的对应关系是约定，不是物理定律。,
+T0017,game.js:57,js-string,基筛选,
+T0018,game.js:58,js-string,比对基，不要比对比特。,
+T0019,game.js:59,js-string,"<p>所有量子比特测量完成后，露西和你公开每个位置使用了哪一种基。你们不公开测量得到的比特值。基相同的位置，在无噪声信道上，你的结果应当等于露西的比特；基不同的位置，你的结果是随机的，不包含共享信息。</p><p>匹配的位置组成<strong>筛后密钥</strong>。平均而言，一半位置会留下来。其余位置被丢弃。</p><div class=""note-takeaway""><b>为什么有效</b>猜错基会得到随机结果。露西和主角会把这个比特扔掉，而不是假装它携带信息。</div>",
+T0020,game.js:60,js-string,筛后密钥有时也被称为误码纠错前的原始密钥。不同教材的术语不完全一致。,
+T0021,game.js:63,js-string,量子比特误码率,
+T0022,game.js:64,js-string,误码是窃听者留下的指纹——但指纹不是证明。,
+T0023,game.js:65,js-string,"<p>从筛后密钥中随机抽取样本并公开比对。样本中错误比特的比例，估计的是<strong>量子比特误码率（QBER）</strong>。被抽中的位置不能再进入秘密密钥。</p><p>如果 Eve 截获每个量子比特，用随机基测量，再重发一个替代态，那么她有一半概率选错基。在这些情况下，你的结果会变成随机。筛后比特的 QBER 大约为 <strong>25%</strong>。</p><p>在理想的渐近单光子 BB84 模型中，QBER 高于大约 <strong>11%</strong>，就无法保证安全密钥。真实系统需要有限密钥分析，阈值也各不相同。</p><div class=""note-takeaway""><b>重要</b>有限样本中零错误，不能证明 Eve 不存在。它只给出统计上的界。这个游戏不会强行制造错误。</div>",
+T0024,game.js:66,js-string,真实实现还要面对探测器不完美、损耗和侧信道。,
+T0025,game.js:69,js-string,密钥并不止于此,
+T0026,game.js:70,js-string,通过窃听检测，并不意味着双方已经得到了可以直接使用的安全密钥。,
+T0027,game.js:71,js-string,"<p>实际 BB84 系统还需要经典后处理：</p><ul><li><strong>误码纠错</strong>：协调露西和主角的测量差异，使最终密钥一致。</li><li><strong>隐私放大</strong>：压缩密钥，降低潜在窃听者掌握的信息。</li><li><strong>认证信道</strong>：确认通信对象身份，防止冒充。</li></ul><p>本游戏主要模拟量子态测量、基筛选和窃听检测；上述后处理没有在游戏中完整实现。</p><div class=""note-takeaway""><b>重点</b>协议可以证明一条信道是私密的，不能证明经过它的话语是真诚的。</div>",
+T0028,game.js:72,js-string,Nielsen & Chuang，第 12 章。,
+T0029,game.js:128,js-string,需要密钥,
+T0030,game.js:129,js-string,来源：露西 / 接收者：你,
+T0031,game.js:130,js-string,"<h2>露西的消息已加密。</h2>
+     <p class=""lede"">在读取它之前，你和露西需要一把共享的密钥。这一章使用 BB84——第一个量子密钥分发协议。</p>
+     <div class=""protocol-card""><h3>你将会做这些事</h3><ul class=""protocol-list""><li>测量 12 个到达的量子比特</li><li>为每个量子比特选择两种基之一</li><li>比对基，保留相同的位置</li><li>抽取样本检查误码</li></ul></div>
+     <p>露西准备了这些量子态。在公开比对之前，你不会知道她用了哪一种基。如果你们选择了相同的基，在理想的无噪声信道中，你的测量结果就是她准备的那个比特。</p>
+     <p class=""muted"">这是一个理想化协议的教学模拟。它会压缩后面的经典后处理过程。</p>",
+T0032,game.js:135,js-string,开始密钥交换,
+T0033,game.js:166,js-string,量子接收器,
+T0034,game.js:167,js-string,第 ${i + 1} 个量子比特 / 共 12 个 / 第 ${round} 次尝试,
+T0035,game.js:168,js-string,"<h2>测量到达的量子态</h2>
+     <p class=""lede"">为露西发来的每个量子比特选择测量基。在比对阶段之前，你的选择是私密的。</p>
+     <div class=""measure-track"">${track}</div>
+     <p class=""muted"">第 ${String(i + 1).padStart(2, '0')} 个量子比特 / 共 12 个</p>
+     <div class=""qubit-card""><div class=""num"">入射量子态</div><div class=""symbol"">◈</div><div class=""result"">已接收 / 基未知</div></div>
+     <div class=""basis-row"">
+       <button class=""basis-btn"" data-basis=""Z""><span class=""symbol"">Z</span><span><span class=""name"">直角基</span><span class=""sub"">Z 基 · ↑ = 0，→ = 1</span></span></button>
+       <button class=""basis-btn"" data-basis=""X""><span class=""symbol"">X</span><span><span class=""name"">对角基</span><span class=""sub"">X 基 · ↗ = 0，↘ = 1</span></span></button>
+     </div>
+     <p class=""hint"">选择一种基。每个量子态只能测量一次。</p>",
+T0036,game.js:178,js-string,等待测量,
+T0037,game.js:206,js-string,测量完成,
+T0038,game.js:207,js-string,已记录 12 个量子态,
+T0039,game.js:208,js-string,"<h2>所有量子态都已测量。</h2>
+     <p class=""lede"">你的测量记录已经可以进入公开比对。露西还没有公开她的基。</p>
+     <div class=""summary-row""><div><span>已测量量子态</span><b>12</b></div><div><span>你使用的基</span><b>${bobBases.filter((b) => b === 'Z').length} 个 Z / ${bobBases.filter((b) => b === 'X').length} 个 X</b></div><div><span>下一步</span><b>基比对</b></div></div>
+     <p class=""muted"">记录下来的比特值仍然是私密的。下一步只会公开基的选择。</p>",
+T0040,game.js:212,js-string,比对基,
+T0041,game.js:223,js-string,"<div class=""compare-card ${keep ? 'keep' : 'drop'}""><div class=""pos"">${String(i + 1).padStart(2, '0')}</div><div class=""bases""><span>露西 <b>${basisLabel(aliceBases[i])}</b></span><br><span>你 <b>${basisLabel(bobBases[i])}</b></span></div><div class=""badge"">${keep ? '保留' : '丢弃'}</div></div>",
+T0042,game.js:226,js-string,基比对,
+T0043,game.js:227,js-string,公开经典信道已打开,
+T0044,game.js:228,js-string,"<h2>比对基，不比对比特。</h2><p class=""lede"">露西公开每个位置使用的基。你也公开自己的。测量得到的比特值仍然隐藏。</p><div class=""compare-grid"">${cards}</div><div class=""summary-row""><div><span>匹配位置</span><b>${matched.length} / 12</b></div><div><span>丢弃</span><b>${12 - matched.length}</b></div><div><span>筛后密钥</span><b>${matched.length} 个比特</b></div></div><p class=""muted"">只有匹配的位置才能进入筛后密钥。其他结果全部丢弃。</p>",
+T0045,game.js:229,js-string,继续信道检查,
+T0046,game.js:237,js-string,密钥材料不足,
+T0047,game.js:237,js-string,筛选后剩余比特太少,
+T0048,game.js:237,js-string,"<h2>匹配的基太少。</h2><p class=""lede"">只有 ${matched.length} 个位置通过了基筛选。游戏至少需要 4 个位置，才能进行样本检查。</p><p>这把密钥作废。请露西重新发送一段量子态。</p>",
+T0049,game.js:237,js-string,请求重传,
+T0050,game.js:241,js-string,"<div class=""sample-card""><span>位置 ${String(index + 1).padStart(2, '0')}</span><b>检查前隐藏</b><i>将从密钥中移除</i></div>",
+T0051,game.js:243,js-string,信道完整性检查,
+T0052,game.js:244,js-string,${matched.length} 个筛后比特 / 已抽取 4 个,
+T0053,game.js:245,js-string,"<h2>牺牲一段随机样本。</h2><p class=""lede"">从筛后密钥中随机抽取 4 个位置。它们的比特值会被公开并比对。</p><div class=""sample-grid"">${cards}</div><p>如果你抽到的比特和露西不一致，说明传输结果出现了误码。发现的错误越多，剩余密钥就越不可信。</p><p class=""muted"">被抽中的位置会被烧掉：它们不能再进入最终密钥。</p>",
+T0054,game.js:246,js-string,公开样本并估计 QBER,
+T0055,game.js:259,js-string,"<tr class=""${error ? 'error' : ''}""><td>${String(index + 1).padStart(2, '0')}</td><td>${aliceBits[index]}</td><td>${results[index]}</td><td class=""${error ? 'error' : ''}"">${error ? '错误' : '一致'}</td></tr>",
+T0056,game.js:262,js-string,信道检查失败,
+T0057,game.js:262,js-string,信道检查通过,
+T0058,game.js:263,js-string,估计误码率高于本游戏设定的判定阈值。密钥被拒绝，不能继续使用。,
+T0059,game.js:263,js-string,观察到的误码率在本游戏设定的可接受范围内。协议可以进入密钥生成阶段。,
+T0060,game.js:265,js-string,扰动可能来自窃听者、探测器噪声或其他来源。仅凭这一次样本，无法判断原因。,
+T0061,game.js:266,js-string,在这个有限样本中没有观察到足够多的错误，但这不能证明 Eve 不存在——它只能给出统计上的界。,
+T0062,game.js:269,js-string,"<div class=""inline-actions""><button class=""small-btn"" id=""extendBtn"">再检查两个比特</button><span class=""inline-note"">更大的样本更容易发现扰动。</span></div>",
+T0063,game.js:273,js-string,第 ${round} 次尝试 / 估计 QBER ${(qber * 100).toFixed(1)}%（基于样本）,
+T0064,game.js:274,js-string,"<h2>${headline}。</h2><p class=""lede"">这 ${sampleSize} 个样本比特现在已经公开。它们已从密钥材料中移除。</p><table class=""bits-table""><thead><tr><th>位置</th><th>露西</th><th>你</th><th>检查</th></tr></thead><tbody>${rows}</tbody></table><div class=""verdict ${bad ? 'bad' : ''}""><div><div class=""label"">估计 QBER（基于样本）</div><div class=""value"">${(qber * 100).toFixed(1)}%</div></div><div class=""muted"">${errors.length} 个错误 / ${sampleSize} 个样本比特</div></div><p>${detail}</p><p class=""muted"">${caveat}</p>${extendBlock}",
+T0065,game.js:275,js-string,生成密钥,
+T0066,game.js:293,js-string,新的传输,
+T0067,game.js:293,js-string,来源：露西 / 备用中继,
+T0068,game.js:293,js-string,"<h2>旧密钥已作废。</h2><p class=""lede"">露西通过另一条中继发送一段全新的量子态。被拒绝的密钥不会被重复使用。</p><div class=""protocol-card""><h3>变化</h3><ul class=""protocol-list""><li>新的随机比特和基</li><li>你的新测量</li><li>新的筛后密钥</li></ul></div><p class=""muted"">之前的样本值已经公开。它们不再是秘密密钥材料。</p>",
+T0069,game.js:293,js-string,接收新量子态,
+T0070,game.js:301,js-string,密钥生成,
+T0071,game.js:302,js-string,信道检查完成,
+T0072,game.js:303,js-string,"<h2>样本通过。密钥材料已保留。</h2><p class=""lede"">露西与你已经完成基筛选和信道抽样检查。被公开比较的样本比特已从密钥材料中移除。</p><div class=""summary-row""><div><span>筛后比特</span><b>${matched.length}</b></div><div><span>样本移除</span><b>${sampleIndices.length}</b></div><div><span>剩余密钥材料</span><b>${remaining}</b></div></div><div class=""key-steps""><div class=""key-step""><b>基筛选</b><span>保留相同测量基的位置</span></div><div class=""key-step""><b>信道检查</b><span>用公开样本估计误码率</span></div><div class=""key-step""><b>密钥材料</b><span>保留未公开的匹配比特</span></div></div><p class=""muted"">这是对 BB84 密钥生成过程的教学模拟。实际系统还需要误码纠错、隐私放大和认证信道等经典后处理步骤。</p><p class=""muted"">样本通过只是统计证据，并不意味着 Eve 一定不存在。</p>",
+T0073,game.js:304,js-string,解密消息,
+T0074,game.js:345,js-string,科学笔记会随着游玩逐步解锁。,
+T0075,chapter.js:49,js-string,露西出差回来了。,
+T0076,chapter.js:50,js-string,露西,
+T0077,chapter.js:50,js-string,好久不见，亲爱的。收到我对你的想念了吗？,
+T0078,chapter.js:51,js-string,我也爱你，露西。好好休息吧。,
+T0079,chapter.js:52,js-string,每次工作回来看到你，就瞬间不累了……,
+T0080,chapter.js:53,js-string,外面变化真的好快。你听说美丽新世界的事了吗？,
+T0081,chapter.js:54,js-string,你觉得真的会有这种天堂一样的地方存在吗？,
+T0082,chapter.js:55,js-string,对我来说，有你的地方就是天堂。,
+T0083,chapter.js:56,js-string,她笑了。窗外，雨后的城市闪烁着冷冽的霓虹灯。,
+T0084,chapter.js:60,js-string,街头乐手拉着一首似曾相识的曲子。后来露西轻轻哼起来，调子有点不对。,
+T0085,chapter.js:61,js-string,她买了两个点心，把你爱吃的那个口味递给你。,
+T0086,chapter.js:62,js-string,你一脚踩进水坑。还没等你假装是故意的，她已经笑了。,
+T0087,chapter.js:66,js-string,工作局的景色总是一样。寂静的大厅，匆忙来往的沉默的人们。没有昼夜，也没有人讨论时间。,
+T0088,chapter.js:67,js-string,主管,
+T0089,chapter.js:67,js-string,最近，你的工作记录很稳定。上面决定让你参与一个新项目。这决定了你是否能够升迁去美丽新世界。,
+T0090,chapter.js:68,js-string,什么项目？,
+T0091,chapter.js:69,js-string,一项关于情感信号的实验。,
+T0092,chapter.js:70,js-string,情感信号？,
+T0093,chapter.js:71,js-string,人会说谎，会犹豫，也会改变主意。但身体留下的数据，有时更诚实。,
+T0094,chapter.js:72,js-string,你们想用数据判断一个人是否爱另一个人？,
+T0095,chapter.js:73,js-string,我们不判断。我们测量。,
+T0096,chapter.js:74,js-string,这两件事有什么区别？,
+T0097,chapter.js:75,js-string,区别在于，测量结果不会因为你不愿意相信，就发生改变。,
+T0098,chapter.js:76,js-string,主管将一份实验档案推到你面前。屏幕上只有一个名字。,
+T0099,chapter.js:77,js-string,她最近正好出差回来了吧？,
+T0100,chapter.js:78,js-string,用什么测？,
+T0101,chapter.js:79,js-string,NV 色心磁力计。它能捕捉极其微弱的磁场变化。,
+T0102,chapter.js:80,js-string,接下来，我们可以从她的生理信号中，得到想要的答案。,
+T0103,chapter.js:81,js-string,（拍了拍你的肩膀）这可是天大的好机会，要把握住啊。,
+T0104,chapter.js:82,js-string,美丽新世界就在眼前了。,
+T0105,chapter.js:86,js-string,她在等你。,
+T0106,chapter.js:87,js-string,门开了。房间里有仪器和干净纸张的气味。,
+T0107,chapter.js:91,js-string,观察、测量、解释,
+T0108,chapter.js:92,js-string,物理信号和情感事实不是同一种东西。,
+T0109,chapter.js:93,js-string,"<p>评估表至少在纸面上分了三层：</p><ul><li><strong>观察</strong>——探测器记录荧光。</li><li><strong>测量</strong>——系统把信号换算成磁场。</li><li><strong>解释</strong>——工作局把磁场转换成情感指数。</li></ul><p>前两层可以是物理测量。第三层是分类：一个模型决定“磁场”意味着某个人感情中的什么东西。</p><div class=""note-takeaway""><b>重点</b>磁场是物理量。情感指数是叠加在它之上的断言。表格没有说明，前者如何变成后者。</div>",
+T0110,chapter.js:94,js-string,项目设计文档；观察、测量、解释的区分。,
+T0111,chapter.js:105,js-string,解密完成,
+T0112,chapter.js:114,js-string,我爱你,
+T0113,chapter.js:134,js-string,· 第二章,
+T0114,chapter.js:135,js-string,第二章,
+T0115,chapter.js:141,js-string,第二天 / 公寓,
+T0116,chapter.js:163,js-string,继续 <span>&rsaquo;</span>,
+T0117,chapter.js:172,js-string,城市 / 雨后,
+T0118,chapter.js:177,js-string,她走在你身边。和往常的约会一样，你们都没有说什么重要的话，只是放松地聊着。,
+T0119,chapter.js:178,js-string,普通世界,
+T0120,chapter.js:186,js-string,工作局 / 大厅,
+T0121,chapter.js:198,js-string,工作局 / 03 号房间,
+T0122,chapter.js:210,js-string,· 第二章 / 完成,
+T0123,chapter.js:268,js-string,她伸出手。,
+T0124,chapter.js:269,js-string,还有一件事,
+T0125,chapter.js:307,js-string,一切美好都像是会永恒存在一样。,
+T0126,chapter.js:337,js-string,表格已签署。仪器在等待。,
+T0127,chapter.js:338,js-string,03 号房间,
+T0128,chapter.js:340,js-string,前往 03 号房间 <span>&rsaquo;</span>,
+T0129,chapter3.js:39,js-string,03 号房间比大厅安静得多。只有仪器运行时发出的低频声响。,
+T0130,chapter3.js:40,js-string,你来了。,
+T0131,chapter3.js:41,js-string,他们告诉我，这只是一次常规评估。,
+T0132,chapter3.js:42,js-string,他们也是这么告诉我的。,
+T0133,chapter3.js:43,js-string,她抬手碰了碰头上那顶特制的实验头盔。,
+T0134,chapter3.js:44,js-string,你知道他们到底要测什么吗？,
+T0135,chapter3.js:45,js-string,还不知道。我先看看设备。,
+T0136,chapter3.js:59,js-string,NV 色心是什么？,
+T0137,chapter3.js:60,js-string,金刚石中的一个原子级缺陷，可以充当量子传感器。,
+T0138,chapter3.js:61,js-string,<p>NV 色心是金刚石晶格中一个替代了碳原子的氮原子，旁边紧邻一个空位。它的电子自旋为 S=1，能级通常记为 m=0 与 m=±1。</p><p>零场下，m=0 与 m=±1 之间存在约 2.87 GHz 的零场分裂。绿色激光可以把布居抽运到 m=0 附近；微波可以驱动自旋跃迁；荧光强度则用于读出。</p>,
+T0139,chapter3.js:64,js-string,为什么使用绿色激光？,
+T0140,chapter3.js:65,js-string,光学初始化让自旋布居偏向 m=0。,
+T0141,chapter3.js:66,js-string,<p>绿色激光通过光学抽运，使 NV 色心的电子自旋布居逐渐偏向 m=0。这个初始化不是完美的；游戏中的 92% 是设定阈值，不代表所有真实实验都能达到同样的固定比例。</p><p>初始化不足时，后面的微波与荧光对比会变得不可靠。</p>,
+T0142,chapter3.js:69,js-string,什么是 ODMR？,
+T0143,chapter3.js:70,js-string,用微波扫描自旋跃迁，并从荧光下降中找到共振。,
+T0144,chapter3.js:71,js-string,<p>脉冲 ODMR 的顺序是：绿色激光初始化，关闭激光，施加微波脉冲，再打开激光读取荧光。</p><p>当微波频率匹配自旋跃迁时，部分布居转移到更暗的 m=±1 态，荧光下降。扫描频率就会得到两个向下的凹陷。</p>,
+T0145,chapter3.js:74,js-string,如何测量磁场？,
+T0146,chapter3.js:75,js-string,两个共振频率的差，给出轴向磁场。,
+T0147,chapter3.js:76,js-string,<p>在简化模型中，f± = D ± γB。两峰分裂为 Δf = 2γB。游戏使用校准卡上的近似关系：Δf ≈ 56 MHz/mT × B。</p><p>这里的 1.60 mT 是实验室施加的<strong>轴向偏置磁场</strong>，不是人体产生的生物磁场。仪器测量的是这个物理场。</p>,
+T0148,chapter3.js:111,js-string,新科普笔记：${noteData[i].title},
+T0149,chapter3.js:137,js-string,待机,
+T0150,chapter3.js:138,js-string,先查看实验记录，了解操作流程。,
+T0151,chapter3.js:139,js-string,点击房间里的物件进行调查。,
+T0152,chapter3.js:146,js-string,"<h2>进入实验室</h2>
+    <p>露西坐在实验椅上，头上戴着一顶特制的实验头盔。桌面上有一台仪器、一台微波控制器、一份实验记录，以及一个上锁的抽屉。</p>
+    <p class=""muted"">点击物件查看信息。实验记录会告诉你正确的操作顺序。</p>
+    <div class=""objects"">
+      <button class=""object-btn"" data-obj=""instrument""><b>NV 色心仪器</b><span>SYSTEM STANDBY</span></button>
+      <button class=""object-btn"" data-obj=""laser""><b>绿色激光器</b><span>OPTICAL PUMP / OFF</span></button>
+      <button class=""object-btn"" data-obj=""microwave""><b>微波控制器</b><span>MICROWAVE / OFF</span></button>
+      <button class=""object-btn"" data-obj=""notebook""><b>实验记录本</b><span>打开三步操作说明</span></button>
+      <button class=""object-btn"" data-obj=""drawer""><b>桌面抽屉</b><span>四位数字锁</span></button>
+      <button class=""object-btn"" data-obj=""lucy""><b>露西</b><span>和她说几句话</span></button>
+    </div>",
+T0153,chapter3.js:160,js-string,开始光学初始化,
+T0154,chapter3.js:160,js-string,先查看实验记录,
+T0155,chapter3.js:169,js-string,"<button class=""quiet detail-back"" id=""backExplore"">← 返回调查</button>
+      <h2>实验记录 / NV-03</h2>
+      <p class=""muted"">内部文件</p>
+      <div class=""record-box"">
+        <b>测量流程</b><br>
+        1. OPTICAL PUMP：用绿色激光初始化 NV 色心的电子自旋。<br>
+        2. MICROWAVE DRIVE：施加微波脉冲，并扫描不同频率。<br>
+        3. FLUORESCENCE READOUT：打开激光，读取荧光变化，确定共振位置。
+      </div>
+      <p>备注：当微波频率匹配自旋跃迁时，荧光读数会出现下降。记录两个共振位置，以计算频率分裂。</p>
+      <p class=""muted"">操作顺序已经明确。先完成光学初始化。</p>",
+T0156,chapter3.js:183,js-string,实验记录已经找到。接下来完成光学初始化。,
+T0157,chapter3.js:184,js-string,完成光学初始化。,
+T0158,chapter3.js:189,js-string,抽屉需要输入两个共振频率去掉小数点后的四位数字。先测出共振。,
+T0159,chapter3.js:193,js-string,NV 色心仪器,
+T0160,chapter3.js:193,js-string,SYSTEM STANDBY。仪器尚未初始化。,
+T0161,chapter3.js:194,js-string,绿色激光器,
+T0162,chapter3.js:194,js-string,OPTICAL PUMP / OFF。等待光学初始化。,
+T0163,chapter3.js:195,js-string,微波控制器,
+T0164,chapter3.js:195,js-string,MICROWAVE / OFF。完成初始化后才能使用。,
+T0165,chapter3.js:196,js-string,“他们说这台机器能从我的身体里读出一些东西。”<br>“目前看起来，它测量的是你的神经磁场。”<br>“那他们为什么叫它情感评估？”<br>“我还不知道。”,
+T0166,chapter3.js:200,js-string,"<button class=""quiet detail-back"" id=""backExplore"">← 返回调查</button>
+      <h2>${t[0]}</h2><p>${t[1]}</p>",
+T0167,chapter3.js:204,js-string,继续调查其他物件，或查看实验记录。,
+T0168,chapter3.js:205,js-string,返回调查,
+T0169,chapter3.js:214,js-string,准备初始化,
+T0170,chapter3.js:215,js-string,按下按钮，完成光学初始化。,
+T0171,chapter3.js:216,js-string,"<h2>光学初始化</h2>
+    <p>绿色激光会将 NV 色心的电子自旋布居抽运到 m=0 附近。按下按钮后，系统会自动完成整个初始化脉冲，进度会直接推进到 100%。</p>
+    <div class=""laser-panel"">
+      <div class=""laser-orb"" id=""laserOrb""></div>
+      <div class=""laser-controls"">
+        <label>初始化脉冲 <output id=""powerOut"">0%</output></label>
+        <div class=""pop-track""><span id=""popFill""></span></div>
+      </div>
+    </div>
+    <p class=""muted"">不需要手动调整。按下按钮后，脉冲会自动推进到 100%。</p>",
+T0172,chapter3.js:228,js-string,开始初始化,
+T0173,chapter3.js:229,js-string,按下按钮，初始化脉冲会自动到 100%。,
+T0174,chapter3.js:236,js-string,开启,
+T0175,chapter3.js:238,js-string,初始化中,
+T0176,chapter3.js:239,js-string,初始化中…,
+T0177,chapter3.js:258,js-string,已关闭,
+T0178,chapter3.js:262,js-string,初始化完成,
+T0179,chapter3.js:264,js-string,"<h2>INITIALIZATION COMPLETE</h2>
+    <p><b>自旋已极化。</b>绿色激光已将电子自旋布居偏向 m=0，可以进入下一阶段。</p>
+    <div class=""record-box"">
+      m=0 布居：<b>92%</b><br>
+      初始化状态：<b>完成</b><br>
+      激光：<b>已关闭</b>
+    </div>
+    <p>绿色指示灯熄灭了。仪器已经准备好接收微波脉冲。</p>",
+T0180,chapter3.js:274,js-string,运行 ODMR 扫描，寻找两个共振凹陷。,
+T0181,chapter3.js:275,js-string,绿色指示灯熄灭。仪器准备好接收微波脉冲。,
+T0182,chapter3.js:276,js-string,继续到 ODMR,
+T0183,chapter3.js:280,js-string,准备扫描,
+T0184,chapter3.js:281,js-string,"<h2>脉冲 ODMR</h2>
+    <p>激光关闭后，仪器会施加微波脉冲，驱动电子自旋发生跃迁。随后打开激光，读取荧光。</p>
+    <p>当微波频率匹配自旋跃迁时，部分布居会转移到其他自旋态，荧光读数会下降。</p>
+    <div class=""record-box"">
+      <b>脉冲序列</b><br>
+      01 绿色激光 / 初始化<br>
+      02 关闭激光 / 微波脉冲<br>
+      03 打开激光 / 读取荧光<br>
+      04 重复并平均
+    </div>
+    <p class=""muted"">点击运行扫描。扫描范围 2.78–2.96 GHz。</p>",
+T0185,chapter3.js:294,js-string,运行 ODMR 扫描，观察荧光曲线。,
+T0186,chapter3.js:295,js-string,运行扫描，观察荧光曲线中的两个凹陷。,
+T0187,chapter3.js:296,js-string,运行 ODMR 扫描,
+T0188,chapter3.js:301,js-string,扫描中,
+T0189,chapter3.js:302,js-string,正在扫描 2.78–2.96 GHz……,
+T0190,chapter3.js:305,js-string,扫描完成,
+T0191,chapter3.js:324,js-string,"<svg viewBox=""0 0 ${W} ${H}"" role=""img"" aria-label=""ODMR 光谱"">
+    <rect width=""${W}"" height=""${H}"" fill=""#031009""/>
+    ${ticks.map(f => `<line x1=""${x(f)}"" y1=""${T}"" x2=""${x(f)}"" y2=""${H-B}"" stroke=""#245738"" stroke-width="".6""/>`).join('')}
+    <line x1=""${L}"" y1=""${H-B}"" x2=""${W-R}"" y2=""${H-B}"" stroke=""#6aa27c""/>
+    <line x1=""${L}"" y1=""${T}"" x2=""${L}"" y2=""${H-B}"" stroke=""#6aa27c""/>
+    <path d=""${path}"" fill=""none"" stroke=""#9bf0b6"" stroke-width=""1.5""/>
+    <line x1=""${x(m)}"" y1=""${T}"" x2=""${x(m)}"" y2=""${H-B}"" stroke=""#d9b977"" stroke-dasharray=""3 3""/>
+    <line x1=""${x(p)}"" y1=""${T}"" x2=""${x(p)}"" y2=""${H-B}"" stroke=""#d9b977"" stroke-dasharray=""3 3""/>
+    ${ticks.map(f => `<text x=""${x(f)}"" y=""${H-9}"" fill=""#7fa98a"" font-size=""8"" text-anchor=""middle"" font-family=""monospace"">${f.toFixed(2)}</text>`).join('')}
+    <text x=""48"" y=""22"" fill=""#7fa98a"" font-size=""7"" font-family=""monospace"">FLUORESCENCE</text>
+  </svg>",
+T0192,chapter3.js:338,js-string,"<h2>寻找两个共振凹陷</h2>
+    <p>曲线中的两个凹陷，代表两个自旋共振位置。把下方和上方的标记分别移动到凹陷中心，然后锁定。</p>
+    <div class=""odmr"">
+      <div class=""graph"" id=""graph"">${graphSVG(minus, plus)}</div>
+      <div>
+        <div class=""slider-row""><label>下方共振 <output id=""minusOut"">${minus.toFixed(3)} GHz</output></label><input id=""minusRange"" type=""range"" min=""2.78"" max=""2.96"" step=""0.001"" value=""${minus}""></div>
+        <div class=""slider-row""><label>上方共振 <output id=""plusOut"">${plus.toFixed(3)} GHz</output></label><input id=""plusRange"" type=""range"" min=""2.78"" max=""2.96"" step=""0.001"" value=""${plus}""></div>
+        <div class=""calc-box"">频率分裂：--<br>轴向磁场：--</div>
+      </div>
+    </div>
+    <p class=""muted"">两个凹陷在轴向磁场作用下向相反方向移动。</p>",
+T0193,chapter3.js:357,js-string,频率分裂：${(Math.abs(plus - minus) * 1000).toFixed(1)} MHz<br>轴向磁场：${(Math.abs(plus - minus) * 1000 / CAL).toFixed(2)} mT,
+T0194,chapter3.js:362,js-string,把两个标记对准凹陷中心，锁定共振。,
+T0195,chapter3.js:363,js-string,对齐两个标记，然后锁定共振。,
+T0196,chapter3.js:364,js-string,锁定共振,
+T0197,chapter3.js:369,js-string,标记偏离了凹陷中心。请继续调整。,
+T0198,chapter3.js:372,js-string,两个凹陷已定位,
+T0199,chapter3.js:373,js-string,共振已锁定,
+T0200,chapter3.js:375,js-string,"<h2>两个共振位置已确定</h2>
+    <div class=""record-box"">下方共振：<b>2.825 GHz</b><br>上方共振：<b>2.915 GHz</b><br>频率分裂：<b>90 MHz</b></div>
+    <p>两个共振位置之间的频率差，包含了磁场的信息。</p>
+    <p class=""muted"">桌面抽屉上的四位数字锁，需要输入两个共振频率去掉小数点后的四位数字。先低频，再高频。</p>",
+T0201,chapter3.js:381,js-string,用共振频率打开抽屉，找到校准卡。,
+T0202,chapter3.js:382,js-string,抽屉密码：两个共振频率去掉小数点后的四位数字，先低频再高频。,
+T0203,chapter3.js:383,js-string,保存测量记录,
+T0204,chapter3.js:387,js-string,等待解锁,
+T0205,chapter3.js:388,js-string,"<h2>实验抽屉</h2>
+    <p>抽屉上有一个四位数字锁。旁边的便签写着：</p>
+    <div class=""record-box"">输入两个共振频率去掉小数点后的数字。<br>例如 3.325 GHz 输入 3325，3.415 GHz 输入 3415。<br>先低频，再高频。</div>
+    <div class=""code-row"">
+      <input id=""codeLow"" maxlength=""6"" inputmode=""decimal"" placeholder=""如 3325"">
+      <input id=""codeHigh"" maxlength=""6"" inputmode=""decimal"" placeholder=""如 3415"">
+    </div>
+    <p class=""muted"">已记录：下方 2.825 GHz，上方 2.915 GHz。按“去掉小数点”的规则输入。</p>",
+T0206,chapter3.js:398,js-string,解锁抽屉,
+T0207,chapter3.js:406,js-string,记录不匹配。请根据两个已记录的频率，去掉小数点后重新输入（低频在前）。,
+T0208,chapter3.js:412,js-string,校准卡已找到,
+T0209,chapter3.js:413,js-string,"<h2>锁已打开</h2>
+    <p>抽屉里有一张旧校准卡。</p>
+    <div class=""calibration"">
+      <b>NV 磁场校准卡</b><br>
+      实验室内部<br><br>
+      在简化的轴向磁场模型下：<br>
+      Δf ≈ 56 MHz/mT × B<br>
+      因此：B ≈ Δf / 56<br><br>
+      适用条件：轴向磁场占主导，忽略横向磁场、应力及其他能级扰动。<br>
+      注：1.60 mT 为轴向偏置场，不是人体生物磁场。微小的生物磁场会叠加在这个偏置场上，表现为共振频率的极微小偏移。
+    </div>
+    <p>卡片的背面还有一行手写字：“磁场不是直接显示出来的。先找到共振，再计算分裂。”</p>",
+T0210,chapter3.js:427,js-string,使用校准卡，计算轴向磁场。,
+T0211,chapter3.js:428,js-string,频率分裂 90 MHz。使用校准卡计算磁场。,
+T0212,chapter3.js:429,js-string,使用校准卡,
+T0213,chapter3.js:433,js-string,计算磁场,
+T0214,chapter3.js:434,js-string,"<h2>磁场计算</h2>
+    <div class=""record-box"">频率分裂：<b>90 MHz</b><br>校准关系：<b>Δf ≈ 56 MHz/mT × B</b><br>B = Δf / 56</div>
+    <p>选择计算结果：</p>
+    <div class=""choice-grid"">
+      <button class=""choice-btn"" data-calc=""0.16""><b>0.16 mT</b>轴向磁场</button>
+      <button class=""choice-btn"" data-calc=""1.60""><b>1.60 mT</b>轴向磁场</button>
+      <button class=""choice-btn"" data-calc=""16.0""><b>16.0 mT</b>轴向磁场</button>
+    </div>",
+T0215,chapter3.js:446,js-string,计算结果不正确。请检查单位和频率分裂。,
+T0216,chapter3.js:450,js-string,磁场已测得,
+T0217,chapter3.js:451,js-string,查看工作局生成的情感分类。,
+T0218,chapter3.js:452,js-string,物理测量完成。查看评估结果。,
+T0219,chapter3.js:455,js-string,选择计算结果,
+T0220,chapter3.js:459,js-string,"<h2>工作局 / 情感评估报告</h2>
+    <div class=""report"">
+      <div class=""label"">NEURAL MAGNETIC SHIFT</div>
+      <div class=""big"">2.3 pT</div>
+      <div class=""label"">已测量得神经活动导致的磁场偏移</div>
+      <div style=""height:14px""></div>
+      <div class=""label"">AXIAL BIAS FIELD</div>
+      <div class=""big"">1.60 mT</div>
+      <div class=""label"">轴向偏置磁场 / NV 色心测量结果</div>
+      <div style=""height:14px""></div>
+      <div class=""label"">OFFICIAL CLASSIFICATION</div>
+      <div class=""big red"">12.4%</div>
+      <div class=""label"">LOVE INDEX / NEGATIVE</div>
+      <div style=""height:14px""></div>
+      <div class=""label"">分类模型：主管机构批准 / 模型参数：无权查看</div>
+    </div>
+    <div class=""layer-list"">
+      <div class=""layer-row""><span>观察</span><p>荧光曲线中出现两个共振凹陷。</p></div>
+      <div class=""layer-row""><span>测量</span><p>通过频率分裂推算出轴向偏置磁场 1.60 mT；在该偏置场上测得露西面对主角时神经活动导致的磁场偏移 2.3 pT。</p></div>
+      <div class=""layer-row""><span>解释</span><p>主管机构批准的模型把 2.3 pT 的神经磁场偏移转换成 12.4% 的情感指数。</p></div>
+    </div>
+    <div class=""report-links"">
+      <button data-report=""neural"">2.3 pT</button>
+      <button data-report=""field"">1.60 mT</button>
+      <button data-report=""index"">12.4%</button>
+      <button data-report=""basis"">分类依据</button>
+      <button data-report=""model"">模型说明</button>
+    </div>
+    <p class=""muted"" id=""reportInfo"">点击数字或标签，查看它们分别代表什么。</p>",
+T0221,chapter3.js:491,js-string,在 1.60 mT 轴向偏置场上测得的神经活动磁场偏移：2.3 pT。它是露西面对主角时出现的极微小磁场变化。,
+T0222,chapter3.js:492,js-string,仪器根据两个共振频率的分裂计算出的轴向偏置磁场。它由实验室施加，不是人体生物磁场。,
+T0223,chapter3.js:493,js-string,主管机构批准的分类模型输出，不是仪器直接测得的物理量。,
+T0224,chapter3.js:494,js-string,输入：2.3 pT 的神经磁场偏移。输出：情感指数。模型参数：无权查看。,
+T0225,chapter3.js:495,js-string,该模型由主管机构批准，具体算法不对实验执行人员公开。,
+T0226,chapter3.js:500,js-string,提交分类结果之前，先看清两个数字分别来自哪里。,
+T0227,chapter3.js:501,js-string,一个数字来自仪器，另一个来自模型。,
+T0228,chapter3.js:502,js-string,提交分类结果,
+T0229,chapter3.js:507,js-string,结局 A / 普通世界,
+T0230,chapter3.js:510,js-string,你看着屏幕上的 12.4%。,
+T0231,chapter3.js:511,js-string,这都是什么乱七八糟的？毫无疑问她爱我。,
+T0232,chapter3.js:512,js-string,报告不会因为你不信就改变。,
+T0233,chapter3.js:513,js-string,我知道。,
+T0234,chapter3.js:514,js-string,那你要拒绝的，不只是这份报告。你拒绝的是工作局的判断标准。,
+T0235,chapter3.js:515,js-string,那就拒绝吧。,
+T0236,chapter3.js:516,js-string,主管看了你很久。他没有愤怒，也没有惋惜。只是平静地朝你微笑一下。,
+T0237,chapter3.js:517,js-string,你和露西回家等待消息了，但你心中已经有数。你不后悔这个选择。,
+T0238,chapter3.js:518,js-string,你其实可以假装相信的。,
+T0239,chapter3.js:519,js-string,然后呢？,
+T0240,chapter3.js:520,js-string,然后你就能去美丽新世界。,
+T0241,chapter3.js:521,js-string,一个人去？,
+T0242,chapter3.js:522,js-string,也许吧。,
+T0243,chapter3.js:523,js-string,那就算了。,
+T0244,chapter3.js:524,js-string,她笑了，你们像很多次一样手牵着手。,
+T0245,chapter3.js:525,js-string,两人的背影走出工作局大门。门外是普通的街道、普通的路灯、普通的人群。,
+T0246,chapter3.js:526,js-string,一年后,
+T0247,chapter3.js:527,js-string,你们搬进了一间不大的公寓。厨房的水龙头总是关不紧。她嫌你洗碗太慢，你嫌她总把钥匙忘在门上。,
+T0248,chapter3.js:528,js-string,五年后,
+T0249,chapter3.js:529,js-string,你们结婚了。没有证明，也没有一套“爱情模型”。只有一些很具体的事情：谁去接孩子，谁忘了买牛奶，谁在半夜起来关窗。,
+T0250,chapter3.js:530,js-string,很多年后,
+T0251,chapter3.js:531,js-string,你们有了孩子。后来孩子有了孩子。家里越来越挤，也越来越安静。,
+T0252,chapter3.js:532,js-string,你们慢慢变老。有些早晨，你仍然不知道她在想什么。有些夜晚，她也不确定你在不在听。,
+T0253,chapter3.js:533,js-string,后悔吗？,
+T0254,chapter3.js:534,js-string,后悔什么？,
+T0255,chapter3.js:535,js-string,没有去美丽新世界。,
+T0256,chapter3.js:536,js-string,你呢？,
+T0257,chapter3.js:537,js-string,（笑着吻住了她，像过去几十年一样）没有回答。,
+T0258,chapter3.js:538,js-string,然后你们都笑了。这不一定是正确的答案。但它是你们自己的。,
+T0259,chapter3.js:540,js-string,结局 A / HAPPY ENDING,
+T0260,chapter3.js:542,js-string,你选择了那个无法被测量的世界。,
+T0261,chapter3.js:545,js-string,结局 B / 美丽新世界,
+T0262,chapter3.js:549,js-string,你相信它吗？,
+T0263,chapter3.js:550,js-string,（看向主管，沉思）,
+T0264,chapter3.js:551,js-string,（质疑仪器就是在质疑工作局吗？）,
+T0265,chapter3.js:552,js-string,（脑中响起主管的声音：“这是去美丽新世界的好机会啊，抓住机会”）,
+T0266,chapter3.js:553,js-string,这份报告就是答案。我相信工作局。,
+T0267,chapter3.js:554,js-string,露西看了你很久。然后她站起来，解下头盔，抽泣着离开了。,
+T0268,chapter3.js:555,js-string,好。,
+T0269,chapter3.js:556,js-string,她只说了一个字。然后她走了。,
+T0270,chapter3.js:557,js-string,（收到了你的答案，点了点头，脸上依旧看不出喜怒）,
+T0271,chapter3.js:558,js-string,主管没有再多说什么。他只是把门打开。,
+T0272,chapter3.js:559,js-string,欢迎来到美丽新世界。,
+T0273,chapter3.js:560,js-string,美丽新世界,
+T0274,chapter3.js:561,js-string,门后不是走廊。是一座城市。,
+T0275,chapter3.js:562,js-string,美丽新世界没有雨。空气恒温。街道整洁。所有问题都有指标，一切都被建模量化。所有人都过着程序和模型精心计算好的日子，没有混乱的感情，只有平静的生活。,
+T0276,chapter3.js:563,js-string,未来属于相信我们工作局、相信所有东西都能被“模型与数据”所量化的人。,
+T0277,chapter3.js:564,js-string,你有了职位。有了秩序。有了一种不会再被质疑的确定性。,
+T0278,chapter3.js:565,js-string,多年后,
+T0279,chapter3.js:566,js-string,你偶尔会想起一些和露西在一起的瞬间。,
+T0280,chapter3.js:567,js-string,后来，你逐渐忘记了这件事。,
+T0281,chapter3.js:571,js-string,你选择了那个相信机器的世界。,
+T0282,chapter3.js:608,js-string,查看结局 <span>&rsaquo;</span>,
+T0283,chapter3.js:630,js-string,· 第三章,
+T0284,chapter3.js:638,js-string,评估完成,
+T0285,chapter3.js:639,js-string,"<h2>报告已经生成。</h2>
+    <p>你真的相信它吗？</p>
+    <div class=""report"">
+      <div class=""label"">情感指数</div>
+      <div class=""big red"">12.4%</div>
+      <div class=""label"">爱意指数：低</div>
+      <p style=""margin:10px 0 0;color:#ffb0b0"">她不爱你。</p>
+      <div style=""height:10px""></div>
+      <div class=""label"">神经活动磁场偏移：2.3 pT</div>
+      <div class=""label"">轴向偏置磁场：1.60 mT</div>
+    </div>
+    <p>露西看向你，眼角泛红，几乎委屈地要落泪。</p>
+    <div class=""choice-grid"">
+      <button class=""choice-btn"" data-choice=""heart""><b>跟随心的感知</b>她爱我。</button>
+      <button class=""choice-btn"" data-choice=""model""><b>相信客观模型与测量数据</b>这份报告就是答案。</button>
+    </div>
+    <p class=""muted"">没有第三个选项。</p>",
+T0286,chapter3.js:661,js-string,等待选择,
+T0287,index.html,html-text<title>,消息 — 第一至三章,
+T0288,index.html,html-text<div>,消息,
+T0289,index.html,html-text<span>,· 第一章,
+T0290,index.html,html-text<button>,科学笔记,
+T0291,index.html,html-text<button>,设置,
+T0292,index.html,html-text<button>,重新开始,
+T0293,index.html,html-text<p>,量子信息 · 互动叙事,
+T0294,index.html,html-text<p>,一部关于量子测量、理性与爱的短篇解谜游戏,
+T0295,index.html,html-text<button>,开始游戏,
+T0296,index.html,html-text<p>,建议使用耳机。右上角随时可以打开「科学笔记」，每一条都值得看。,
+T0297,index.html,html-text<p>,第一章—第三章 / 双结局,
+T0298,index.html,html-text<b>,右上角有「科学笔记」,
+T0299,index.html,html-text<div>,建议每一条都看，里面有很多科普知识。,
+T0300,index.html,html-text<span>,新科普笔记,
+T0301,index.html,html-text<span>,点击右上角「科学笔记」查看,
+T0302,index.html,html-text<button>,继续,
+T0303,index.html,html-text<div>,私人通信终端,
+T0304,index.html,html-text<h1>,收到传输,
+T0305,index.html,html-text<div>,系统在线,
+T0306,index.html,html-text<button>,开始,
+T0307,index.html,html-text<span>,街头乐手,
+T0308,index.html,html-text<span>,面包店橱窗,
+T0309,index.html,html-text<span>,水坑,
+T0310,index.html,html-text<button>,阅读同意书,
+T0311,index.html,html-text<button>,握住她的手,
+T0312,index.html,html-text<small>,按住不放,
+T0313,index.html,html-text<span>,情感评估,
+T0314,index.html,html-text<p>,第二章 / 完成,
+T0315,index.html,html-text<h2>,测量,
+T0316,index.html,html-text<p>,仪器已经在运行。,
+T0317,index.html,html-text<button>,进入 03 号房间,
+T0318,index.html,html-text<button>,打开科学笔记,
+T0319,index.html,html-text<p>,工作局 / 同意书,
+T0320,index.html,html-text<p>,参与评估是晋升条件。受试者将在 03 号房间接受评估。,
+T0321,index.html,html-text<span>,受试者,
+T0322,index.html,html-text<span>,仪器,
+T0323,index.html,html-text<b>,NV 色心磁力计,
+T0324,index.html,html-text<span>,主要观察量,
+T0325,index.html,html-text<b>,荧光,
+T0326,index.html,html-text<span>,主要测量量,
+T0327,index.html,html-text<b>,磁场 / mT,
+T0328,index.html,html-text<span>,分类输出,
+T0329,index.html,html-text<b>,情感指数 / %,
+T0330,index.html,html-text<em>,模型：主管机构批准,
+T0331,index.html,html-text<p>,表格没有解释，前者如何变成后者。,
+T0332,index.html,html-text<button>,签署同意书,
+T0333,index.html,html-text<button>,关闭,
+T0334,index.html,html-text<p>,语言 / LANGUAGE,
+T0335,index.html,html-text<h2>,选择语言,
+T0336,index.html,html-text<button>,中文,
+T0337,index.html,html-text<p>,设置 / SETTINGS,
+T0338,index.html,html-text<h2>,声音,
+T0339,index.html,html-text<label>,音乐音量,
+T0340,index.html,html-text<p>,开始游戏后音乐才会播放。每段音乐播放完会自动循环，直到进入下一段剧情。,
+T0341,index.html,html-text<span>,中英文切换,
+T0342,index.html,html-text<small>,正在细修，下一版开放,
+T0343,index.html,html-text<button>,完成,
+T0344,index.html,html-text<div>,科学笔记 · BB84,
+T0345,index.html,html-text<button>,← 上一条,
+T0346,index.html,html-text<button>,下一条 →,
+T0347,index.html,html-attr:button[aria-label],关闭提示,
+T0348,index.html,html-attr:button[aria-label],关闭图片,
+T0349,index.html,html-attr:section[aria-label],第三章 NV 评估,
+T0350,index.html,html-attr:button[aria-label],关闭同意书,
+T0351,index.html,html-attr:button[aria-label],关闭语言选择,
+T0352,index.html,html-attr:button[aria-label],关闭设置,
+T0353,index.html,html-attr:button[aria-label],关闭笔记,
+T0354,index.html,html-text<title>,消息 — 第三章 / NV 评估,
+T0355,index.html,html-text<div>,第三章 / 测量,
+T0356,index.html,html-text<h1>,NV 评估,
+T0357,index.html,html-text<small>,已就座 / 03 号房间,
+T0358,index.html,html-text<div>,仪器读数,
+T0359,index.html,html-text<span>,绿色激光,
+T0360,index.html,html-text<span>,初始化脉冲,
+T0361,index.html,html-text<span>,m=0 布居,
+T0362,index.html,html-text<b>,低,
+T0363,index.html,html-text<span>,荧光读数,
+T0364,index.html,html-text<span>,轴向磁场,
+T0365,index.html,html-text<div>,当前目标,
+T0366,index.html,html-text<button>,等待操作,
+T0367,index.html,html-text<button>,继续 ›,
+T0368,index.html,html-text<div>,第三章 / 完成,
+T0369,index.html,html-text<h2>,数字已经归档。,
+T0370,index.html,html-text<p>,仪器测量的是磁场。工作局把它叫作爱。,
+T0371,index.html,html-text<p>,第四章 / 选择,
+T0372,index.html,html-text<p>,结局,
+T0373,index.html,html-text<button>,回到选择,
+T0374,index.html,html-text<div>,科学笔记 · NV,
