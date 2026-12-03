@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The Message — Chapters 1–3</title>
+<meta content="A short visual novel and interactive puzzle about quantum communication and quantum measurement." name="description"/>
+<link href="styles.css" rel="stylesheet"/>
+<link href="chapter.css" rel="stylesheet"/>
+<link href="chapter2-images.css" rel="stylesheet"/>
+<link href="start.css" rel="stylesheet"/>
+<style>
+.chapter3-frame{position:absolute;inset:0;z-index:30;background:#020604}
+.chapter3-frame iframe{display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<main class="game-shell" id="game">
+<header class="topbar">
+<div class="brand">The Message <span id="chapterLabel">· Chapter 1</span></div>
+<div class="top-actions">
+<button class="quiet" id="journalBtn">Science Notes <b id="noteCount">1</b></button>
+<button class="quiet" id="settingsBtn">Settings</button>
+<button class="quiet" id="languageBtn">Language</button>
+<button class="quiet" id="restartBtn">Restart</button>
+</div>
+</header>
+<section class="start-screen" id="startScreen">
+<div class="start-bg"></div>
+<div class="start-shade"></div>
+<div class="start-inner">
+<p class="eyebrow">Quantum Information · Interactive Fiction</p>
+<h1>MESSAGE</h1>
+<p class="start-en">THE MESSAGE</p>
+<p class="start-sub">A short puzzle game about quantum measurement, reason, and love</p>
+<div class="start-actions">
+<button class="gold-button start-main" id="startGameBtn">Start Game <span>›</span></button>
+<button class="quiet" id="startSettingsBtn">Settings</button>
+<button class="quiet" id="startLanguageBtn">Language</button>
+</div>
+<p class="start-tip">Headphones recommended. You can open "Science Notes" in the top right at any time, and every entry is worth reading.</p>
+</div>
+<p class="start-foot">Chapters 1–3 / Two Endings</p>
+</section>
+<div class="notes-hint hidden" id="notesHint">
+<span class="notes-hint__arrow">↗</span>
+<div><b>Science Notes are in the top right</b><br/>Read every entry — each one contains science.</div>
+<button aria-label="Close notice" class="notes-hint__close" id="dismissNotesHint">×</button>
+</div>
+<div class="note-alert hidden" id="noteAlert">
+<span class="note-alert__label">New Science Note</span>
+<b id="noteAlertTitle"></b>
+<span class="note-alert__hint">Click "Science Notes" in the top right to view it</span>
+</div>
+<section class="scene story-scene" id="storyScene">
+<div class="scene-art"></div>
+<div class="vignette"></div>
+<div class="dialogue-wrap">
+<div class="speaker" id="speaker">Narrator</div>
+<div class="dialogue" id="dialogue">A quiet, late night in the city.</div>
+<div class="dialogue-footer">
+<span id="lineCount">01 / 06</span>
+<button class="gold-button" id="nextBtn">Continue <span>›</span></button>
+</div>
+</div>
+</section>
+<section class="scene terminal-scene hidden" id="terminalScene">
+<div class="terminal-heading">
+<div><div class="eyebrow">Private Comm Terminal</div><h1 id="terminalTitle">Transmission Received</h1></div>
+<div class="live-indicator"><i></i> System Online</div>
+</div>
+<div class="crt-frame">
+<div class="crt-screen">
+<div class="scanlines"></div>
+<div class="terminal-content" id="terminalContent"></div>
+</div>
+</div>
+<div class="terminal-footer">
+<span id="terminalStatus">Source: Lucy / Recipient: You</span>
+<button class="crt-button" id="terminalAction">Start</button>
+</div>
+</section>
+<section aria-label="I love you" class="love-scene hidden" id="loveScene">
+<div class="love-word" id="loveWord"></div>
+</section>
+<section class="scene chapter-scene hidden" data-bg="apartment" id="chapterScene">
+<div class="chapter-art"></div>
+<div class="chapter-shade"></div>
+<div class="chapter-top">
+<div><div class="eyebrow" id="chapterKicker">Chapter 2</div><div class="chapter-place" id="chapterPlace">The Next Day / Apartment</div></div>
+<div class="chapter-time" id="chapterTime">20:12</div>
+</div>
+<div class="city-spots hidden" id="citySpots">
+<button class="city-spot" data-city="busker"><span class="spot-icon">♪</span><span>Street Musician</span></button>
+<button class="city-spot" data-city="bakery"><span class="spot-icon">◇</span><span>Bakery Window</span></button>
+<button class="city-spot" data-city="puddle"><span class="spot-icon">≈</span><span>Puddle</span></button>
+</div>
+<button class="chapter-action hidden" id="formBtn">Read the Consent Form</button>
+<div class="hold-prompt hidden" id="holdPrompt">
+<button id="holdBtn">Take Her Hand</button>
+<div class="hold-track"><span id="holdFill"></span></div>
+<small>Hold down</small>
+</div>
+<div class="dialogue-wrap chapter-dialogue">
+<div class="speaker" id="chapterSpeaker">Narrator</div>
+<div class="dialogue" id="chapterDialogue"></div>
+<div class="dialogue-footer">
+<span id="chapterLine">01 / 08</span>
+<button class="gold-button" id="chapterNext">Continue <span>›</span></button>
+</div>
+</div>
+<div aria-hidden="true" class="door-card hidden" id="doorCard">
+<div class="door"><div class="door-plate"><span>Emotional Assessment</span><b>Room 03</b></div><div class="door-handle"></div></div>
+</div>
+<div aria-hidden="true" class="door-plate-overlay"><span>Emotional Assessment</span><b>Room 03</b></div>
+<div class="chapter-end hidden" id="chapterEnd">
+<div class="chapter-end-inner">
+<p class="eyebrow">Chapter 2 / Complete</p>
+<h2>Measurement</h2>
+<p>The instrument is already running.</p>
+<button class="crt-button" id="enterRoomBtn">Enter Room 03</button>
+<button class="quiet" id="endNotesBtn">Open Science Notes</button>
+</div>
+</div>
+<div aria-modal="true" class="chapter-image-overlay hidden" id="chapterImageOverlay" role="dialog">
+<div class="chapter-image-card">
+<button aria-label="Close image" class="chapter-image-close" id="chapterImageClose">×</button>
+<div class="chapter-image-frame"><img alt="" id="chapterImage" src=""/></div>
+<div class="chapter-image-foot">
+<p id="chapterImageCaption"></p>
+<button class="gold-button" id="chapterImageNext">Continue <span>›</span></button>
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Chapter 3 NV Assessment" class="chapter3-frame hidden" id="chapter3Frame">
+<iframe src="chapter3.en.html" title="Chapter 3 NV Assessment"></iframe>
+</section>
+<section aria-labelledby="formTitle" aria-modal="true" class="modal hidden" id="formModal" role="dialog">
+<div class="form-card">
+<button aria-label="Close consent form" class="close" id="closeForm">×</button>
+<p class="eyebrow">The Bureau / Consent Form</p>
+<h2 id="formTitle">Emotional Assessment</h2>
+<p class="form-lede">Taking part in the assessment is a condition for promotion. The subject will be assessed in Room 03.</p>
+<div class="form-grid">
+<div><span>Subject</span><b>Lucy</b></div>
+<div><span>Instrument</span><b>NV Center Magnetometer</b></div>
+<div><span>Primary observable</span><b>Fluorescence</b></div>
+<div><span>Primary measured quantity</span><b>Magnetic field / mT</b></div>
+<div class="form-wide"><span>Classification output</span><b>Emotion index / %</b><em>Model: authority-approved</em></div>
+</div>
+<p class="form-note">The form does not explain how the first becomes the second.</p>
+<div class="form-actions">
+<button class="crt-button" id="signForm">Sign the Consent Form</button>
+<button class="quiet" id="formLater">Close</button>
+</div>
+</div>
+</section>
+<section aria-labelledby="languageTitle" aria-modal="true" class="modal language-modal hidden" id="languageModal" role="dialog">
+<div class="language-card">
+<button aria-label="Close language selection" class="close" id="closeLanguage">×</button>
+<p class="eyebrow">Language / LANGUAGE</p>
+<h2 id="languageTitle">Choose Language</h2>
+<div class="language-options">
+<button class="lang-option active" data-lang="zh">Chinese</button>
+<button class="lang-option" data-lang="en">English</button>
+</div>
+</div>
+</section>
+<section aria-labelledby="settingsTitle" aria-modal="true" class="modal settings-modal hidden" id="settingsModal" role="dialog">
+<div class="settings-card">
+<button aria-label="Close settings" class="close" id="closeSettings">×</button>
+<p class="eyebrow">Settings / SETTINGS</p>
+<h2 id="settingsTitle">Audio</h2>
+<div class="setting-row">
+<label for="musicVolume">Music volume</label>
+<output id="musicVolumeOut">35%</output>
+</div>
+<input id="musicVolume" max="100" min="0" step="1" type="range" value="35"/>
+<p class="setting-note">Music plays only after the game starts. Each track loops automatically until the story moves to the next scene.</p>
+<div class="setting-row setting-row--muted">
+<span>Chinese / English</span>
+<small>Being polished; coming in the next version</small>
+</div>
+<div class="settings-actions">
+<button class="crt-button" id="settingsDone">Done</button>
+</div>
+</div>
+</section>
+<section aria-labelledby="noteTitle" aria-modal="true" class="modal hidden" id="notesModal" role="dialog">
+<div class="note-card">
+<button aria-label="Close notes" class="close" id="closeNotes">×</button>
+<div class="eyebrow">Science Notes · BB84</div>
+<h2 id="noteTitle">The Shape of BB84</h2>
+<p class="note-lede" id="noteLede"></p>
+<div class="note-body" id="noteBody"></div>
+<p class="note-source" id="noteSource"></p>
+<div class="note-nav">
+<button class="quiet" id="prevNote">← Previous</button>
+<span id="noteIndex"></span>
+<button class="quiet" id="nextNote">Next →</button>
+</div>
+</div>
+</section>
+<div class="toast hidden" id="toast"></div>
+<audio id="bgm" loop="" preload="auto"></audio>
+</main>
+<script defer="" src="audio.js"></script>
+<script defer="" src="game.en.js"></script>
+<script defer="" src="chapter.en.js"></script>
+<script defer="" src="start.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('#enterRoomBtn').addEventListener('click', () => {
+    document.querySelector('#chapterScene').classList.add('hidden');
+    document.querySelector('#chapter3Frame').classList.remove('hidden');
+    const label = document.querySelector('#chapterLabel');
+    if (label) label.textContent = '· Chapter 3';
+    if (window.playTrack) window.playTrack('nv');
+  });
+});
+</script>
+</body>
+</html>

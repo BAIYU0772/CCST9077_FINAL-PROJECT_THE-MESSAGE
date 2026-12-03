@@ -1,0 +1,263 @@
+/* Chapter 02 additions. ASCII-only to keep editing safe. */
+
+/* I LOVE YOU: only the words. */
+.love-scene{
+  position:absolute;inset:0;z-index:60;
+  display:flex;align-items:center;justify-content:center;
+  background:#010302;cursor:pointer;
+  animation:loveIn 1.2s ease both;
+}
+.love-word{
+  color:#f2efe1;
+  font:500 clamp(52px,9vw,118px)/1 var(--serif);
+  letter-spacing:.055em;
+  text-align:center;
+  text-shadow:0 0 34px rgba(126,255,165,.16),0 0 2px rgba(240,207,139,.24);
+  animation:lovePulse 5.2s ease-in-out both;
+}
+.love-scene.is-out{animation:loveOut 1s ease forwards}
+@keyframes loveIn{from{opacity:0}to{opacity:1}}
+@keyframes loveOut{to{opacity:0}}
+@keyframes lovePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
+
+/* Chapter scene */
+.chapter-scene{inset:56px 0 0;z-index:3;background:#050806}
+.chapter-art{position:absolute;inset:0;z-index:0;transition:filter .8s,opacity .8s}
+.chapter-shade{position:absolute;inset:0;z-index:1;pointer-events:none}
+.chapter-top{
+  position:absolute;top:22px;left:clamp(22px,4vw,52px);right:clamp(22px,4vw,52px);
+  z-index:5;display:flex;justify-content:space-between;align-items:flex-start;
+  gap:20px;color:#b8c9ba;
+}
+.chapter-top .eyebrow{margin-bottom:4px;color:var(--gold2)}
+.chapter-place{font:13px/1.4 var(--sans);color:#e7e3d4;letter-spacing:.01em}
+.chapter-time{font:10px/1.4 var(--mono);color:#849b8a;letter-spacing:.08em}
+.chapter-dialogue{z-index:8;min-height:138px}
+.chapter-dialogue .dialogue{font-size:clamp(18px,1.9vw,24px)}
+.chapter-scene .dialogue-wrap:before{width:138px}
+.chapter-scene .dialogue-footer{align-items:center}
+.chapter-scene .gold-button:disabled{opacity:.3;cursor:default}
+
+/* Background: apartment */
+.chapter-scene[data-bg="apartment"] .chapter-art{
+  background-image:
+    linear-gradient(90deg,rgba(3,7,5,.22) 0%,rgba(3,7,5,.05) 45%,rgba(3,7,5,.78) 100%),
+    linear-gradient(0deg,rgba(3,6,5,.9) 0%,transparent 55%),
+    url('assets/opening-scene.png');
+  background-size:cover;
+  background-position:left 38%;
+  filter:saturate(.82) sepia(.14) brightness(.72) contrast(1.03);
+}
+.chapter-scene[data-bg="apartment"] .chapter-shade{
+  background:
+    radial-gradient(ellipse at 54% 44%,rgba(232,180,99,.12),transparent 36%),
+    linear-gradient(180deg,rgba(3,7,5,.05),rgba(3,6,5,.45));
+}
+
+/* Background: city */
+.chapter-scene[data-bg="city"] .chapter-art{
+  background-image:
+    linear-gradient(0deg,rgba(1,4,3,.76) 0%,rgba(1,4,3,.12) 30%,transparent 62%),
+    radial-gradient(ellipse at 60% 30%,rgba(48,142,101,.1),transparent 55%),
+    url('assets/city-walk.png');
+  background-size:cover;
+  background-position:center center;
+  filter:saturate(.9) brightness(.82) contrast(1.02);
+}
+.chapter-scene[data-bg="city"] .chapter-art:before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(112deg,transparent 0 52px,rgba(190,235,207,.08) 52px 53px,transparent 53px 104px);
+  opacity:.22;
+}
+.chapter-scene[data-bg="city"] .chapter-art:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:29%;
+  background:linear-gradient(0deg,rgba(0,0,0,.82),transparent);
+}
+.chapter-scene[data-bg="city"] .chapter-shade{
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.25),transparent 28%,transparent 72%,rgba(0,0,0,.25)),
+    radial-gradient(ellipse at 50% 44%,transparent 40%,rgba(0,0,0,.5));
+}
+.city-figures{display:none!important}
+.city-figures .fig{position:absolute;bottom:0;width:38px;height:120px;background:#030706;border-radius:17px 17px 3px 3px;box-shadow:0 18px 18px rgba(0,0,0,.4)}
+.city-figures .fig:before{content:"";position:absolute;top:-31px;left:6px;width:26px;height:33px;border-radius:50%;background:#030706}
+.city-figures .fig-a{left:18px;height:124px}
+.city-figures .fig-b{left:68px;height:113px}
+.city-figures .fig-a:after{content:"";position:absolute;left:-33px;top:-43px;width:96px;height:48px;border:3px solid #030706;border-radius:50% 50% 0 0;transform:rotate(-4deg)}
+
+/* Background: bureau */
+.chapter-scene[data-bg="bureau"] .chapter-art{
+  background-image:
+    linear-gradient(0deg,rgba(1,4,3,.72) 0%,transparent 36%),
+    url('assets/bureau-lobby.png');
+  background-size:cover;
+  background-position:center center;
+  filter:saturate(.9) brightness(.88) contrast(1.02);
+}
+.chapter-scene[data-bg="bureau"] .chapter-art:before{display:none}
+.chapter-scene[data-bg="bureau"] .chapter-art:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:24%;
+  background:linear-gradient(0deg,rgba(1,4,3,.88),transparent);
+}
+.chapter-scene[data-bg="bureau"] .chapter-shade{
+  background:
+    linear-gradient(90deg,rgba(1,4,3,.45),transparent 24%,transparent 76%,rgba(1,4,3,.45)),
+    radial-gradient(ellipse at 50% 38%,transparent 35%,rgba(0,0,0,.46));
+  box-shadow:inset 0 0 100px #000;
+}
+.chapter-scene[data-bg="bureau"] .chapter-dialogue{border-color:rgba(205,164,94,.8)}
+
+/* Background: door */
+.chapter-scene[data-bg="door"] .chapter-art{
+  background-image:
+    linear-gradient(0deg,rgba(1,4,3,.5) 0%,transparent 35%),
+    url('assets/room03-door.png');
+  background-size:cover;
+  background-position:center center;
+  filter:saturate(.95) brightness(.9) contrast(1.04);
+}
+.chapter-scene[data-bg="door"] .chapter-shade{
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.38),transparent 26%,transparent 74%,rgba(0,0,0,.38)),
+    radial-gradient(ellipse at 50% 44%,transparent 25%,rgba(0,0,0,.58));
+}
+.door-card{display:none!important}
+.door-plate-overlay{
+  display:none;position:absolute;left:50%;top:24%;z-index:3;transform:translateX(-50%);
+  width:190px;padding:10px 8px;border:1px solid rgba(205,164,94,.65);
+  background:rgba(3,10,7,.82);text-align:center;color:#d8c08a;
+  font:9px/1.5 var(--mono);letter-spacing:.12em;box-shadow:0 0 22px rgba(0,0,0,.55);
+}
+.chapter-scene[data-bg="door"] .door-plate-overlay{display:block}
+.door-plate-overlay span{display:block;color:#9db7a1;font-size:7px;letter-spacing:.08em}
+.door-plate-overlay b{display:block;margin-top:2px;color:#f0d59a;font-size:15px;font-weight:500;letter-spacing:.18em}
+.door{
+  position:relative;width:min(23vw,280px);height:min(61vh,470px);
+  border:8px solid #0b1911;outline:2px solid rgba(205,164,94,.58);
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.04),transparent 24%,transparent 76%,rgba(0,0,0,.3)),
+    linear-gradient(180deg,#102a1c,#06110b);
+  box-shadow:0 0 0 12px rgba(0,0,0,.45),0 0 65px rgba(78,224,126,.15),inset 0 0 50px #000;
+}
+.door:before,.door:after{
+  content:"";position:absolute;top:30px;bottom:30px;width:1px;background:rgba(205,164,94,.16);
+}
+.door:before{left:24%}.door:after{right:24%}
+.door-plate{
+  position:absolute;left:50%;top:44px;transform:translateX(-50%);
+  width:182px;padding:11px 8px;border:1px solid rgba(205,164,94,.62);
+  background:#07130d;text-align:center;color:#d8c08a;
+  font:9px/1.5 var(--mono);letter-spacing:.12em;
+}
+.door-plate span{display:block;font-size:7px;color:#9db7a1}
+.door-plate b{display:block;font-size:15px;font-weight:500;letter-spacing:.18em;color:#f0d59a;margin-top:2px}
+.door-handle{position:absolute;left:34px;top:57%;width:11px;height:11px;border:1px solid #d9b977;border-radius:50%;box-shadow:0 0 12px rgba(217,185,119,.3)}
+.door-handle:after{content:"";position:absolute;left:9px;top:4px;width:28px;height:2px;background:#b7975c}
+
+/* City hotspots */
+.city-spots{position:absolute;inset:0;z-index:5;pointer-events:none}
+.city-spot{
+  pointer-events:auto;position:absolute;display:flex;flex-direction:column;align-items:center;gap:7px;
+  border:0;background:none;color:#b8c7b8;font:10px/1.4 var(--mono);letter-spacing:.04em;
+  cursor:pointer;text-shadow:0 2px 9px #000;
+}
+.city-spot:hover{color:#f0d59a}
+.city-spot.seen{opacity:.38;pointer-events:none}
+.city-spot .spot-icon{
+  display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(205,164,94,.42);
+  border-radius:50%;background:rgba(4,12,8,.64);color:#d9bd83;font:18px/1 var(--serif);
+  box-shadow:0 0 18px rgba(205,164,94,.12);
+}
+.city-spot[data-city="busker"]{left:18%;top:34%}
+.city-spot[data-city="bakery"]{right:23%;top:39%}
+.city-spot[data-city="puddle"]{left:46%;bottom:31%}
+
+/* Hold interaction */
+.hold-prompt{
+  position:absolute;left:50%;bottom:180px;z-index:7;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.hold-prompt button{
+  border:1px solid rgba(205,164,94,.6);background:rgba(5,15,10,.8);color:#f0d59a;
+  padding:12px 20px;font:10px/1.3 var(--mono);letter-spacing:.06em;cursor:pointer;
+  box-shadow:0 0 22px rgba(205,164,94,.1);
+}
+.hold-prompt button:hover{border-color:#f0d59a;background:rgba(25,55,34,.75)}
+.hold-prompt button.holding{border-color:#8dffad;color:#c5ffd4}
+.hold-track{width:160px;height:3px;background:rgba(205,164,94,.18);overflow:hidden}
+.hold-track span{display:block;width:0;height:100%;background:#89eaa3;transition:width .05s linear;box-shadow:0 0 10px #65e58a}
+.hold-prompt small{color:#789081;font:8px/1.3 var(--mono);letter-spacing:.08em}
+.chapter-action{
+  position:absolute;right:5%;bottom:190px;z-index:7;
+  border:1px solid var(--gold);background:rgba(7,20,13,.84);color:var(--gold2);
+  padding:11px 16px;font:10px/1.3 var(--mono);letter-spacing:.04em;cursor:pointer;
+}
+.chapter-action:hover{background:rgba(27,65,42,.85);color:#fff1cf}
+
+/* Chapter end */
+.chapter-end{
+  position:absolute;inset:0;z-index:12;display:grid;place-items:center;
+  background:rgba(1,3,2,.72);backdrop-filter:blur(3px);
+}
+.chapter-end-inner{text-align:center;padding:30px}
+.chapter-end .eyebrow{color:var(--gold2);margin-bottom:14px}
+.chapter-end h2{
+  margin:0 0 12px;color:#f0ead9;font:400 clamp(34px,5.4vw,58px)/1.08 var(--serif);
+  letter-spacing:.04em;
+}
+.chapter-end p{color:#9eb5a2;font:13px/1.6 var(--sans);margin:0 0 20px}
+
+/* Consent form */
+.form-card{
+  position:relative;width:min(680px,100%);max-height:calc(100% - 44px);overflow:auto;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(80,68,40,.05) 27px 28px),
+    #d9d0b6;
+  color:#222a23;border:1px solid #a7884d;padding:36px 40px 26px;
+  box-shadow:0 30px 90px #000;
+}
+.form-card .eyebrow{color:#7b2b2c;margin-bottom:8px;font-size:9px}
+.form-card h2{margin:0 0 8px;color:#1a221b;font:600 clamp(28px,4vw,38px)/1.15 var(--serif);letter-spacing:.005em}
+.form-lede{margin:0 0 20px;color:#4b5447;font:italic 15px/1.55 var(--serif)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(60,55,38,.28);border-left:1px solid rgba(60,55,38,.28)}
+.form-grid div{padding:11px 13px;border-right:1px solid rgba(60,55,38,.28);border-bottom:1px solid rgba(60,55,38,.28)}
+.form-grid .form-wide{grid-column:1/-1}
+.form-grid span{display:block;color:#6f765f;font:8px/1.4 var(--mono);letter-spacing:.09em;margin-bottom:4px}
+.form-grid b{display:block;color:#1d261f;font:500 14px/1.5 var(--sans)}
+.form-grid em{display:block;margin-top:5px;color:#8a302f;font:10px/1.4 var(--mono);font-style:normal;letter-spacing:.04em}
+.form-note{margin:15px 0 0;color:#5d6556;font:italic 13px/1.5 var(--serif)}
+.form-actions{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(60,55,38,.25)}
+.form-actions .crt-button{background:#173322;border-color:#3f7a4f;color:#b8e8c4}
+.form-actions .crt-button:hover{background:#254d33}
+.form-card .close{color:#7b2b2c;border-color:rgba(123,43,44,.35)}
+.form-card .close:hover{background:rgba(123,43,44,.08);color:#4e1517}
+
+/* Responsive */
+@media(max-width:800px){
+  .chapter-scene{inset:52px 0 0}
+  .chapter-top{top:16px;left:18px;right:18px}
+  .chapter-dialogue .dialogue{font-size:17px}
+  .city-figures{left:10%;bottom:28%}
+  .city-spot[data-city="busker"]{left:12%;top:30%}
+  .city-spot[data-city="bakery"]{right:12%;top:36%}
+  .city-spot[data-city="puddle"]{left:42%;bottom:34%}
+  .hold-prompt{bottom:160px}
+  .chapter-action{right:18px;bottom:165px}
+  .form-card{padding:26px 20px 20px}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .form-wide{grid-column:auto}
+}
+@media(max-width:520px){
+  .love-word{font-size:clamp(42px,13vw,72px)}
+  .chapter-top{font-size:10px}
+  .chapter-place{font-size:11px}
+  .chapter-time{display:none}
+  .chapter-dialogue{left:4%;right:4%;bottom:3%;padding:19px 16px 12px}
+  .chapter-dialogue .dialogue{font-size:16px}
+  .city-spots{font-size:9px}
+  .city-spot span:last-child{max-width:86px}
+  .hold-prompt{bottom:150px}
+  .chapter-action{right:14px;bottom:150px;font-size:9px}
+  .door{width:58vw;height:52vh}
+  .chapter-end h2{font-size:34px}
+}

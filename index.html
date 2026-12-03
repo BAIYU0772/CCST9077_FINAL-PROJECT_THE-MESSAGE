@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消息 — 第一至三章</title>
+<meta name="description" content="一部短篇视觉小说与量子通信、量子测量互动解谜。">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="chapter.css">
+<link rel="stylesheet" href="chapter2-images.css">
+<link rel="stylesheet" href="start.css">
+<style>
+.chapter3-frame{position:absolute;inset:0;z-index:30;background:#020604}
+.chapter3-frame iframe{display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<main id="game" class="game-shell">
+  <header class="topbar">
+    <div class="brand">消息 <span id="chapterLabel">· 第一章</span></div>
+    <div class="top-actions">
+      <button id="journalBtn" class="quiet">科学笔记 <b id="noteCount">1</b></button>
+      <button id="settingsBtn" class="quiet">设置</button>
+      <button id="languageBtn" class="quiet">Language</button>
+      <button id="restartBtn" class="quiet">重新开始</button>
+    </div>
+  </header>
+
+  <section id="startScreen" class="start-screen">
+    <div class="start-bg"></div>
+    <div class="start-shade"></div>
+    <div class="start-inner">
+      <p class="eyebrow">量子信息 · 互动叙事</p>
+      <h1>消息</h1>
+      <p class="start-en">THE MESSAGE</p>
+      <p class="start-sub">一部关于量子测量、理性与爱的短篇解谜游戏</p>
+      <div class="start-actions">
+        <button id="startGameBtn" class="gold-button start-main">开始游戏 <span>›</span></button>
+        <button id="startSettingsBtn" class="quiet">设置</button>
+        <button id="startLanguageBtn" class="quiet">Language</button>
+      </div>
+      <p class="start-tip">建议使用耳机。右上角随时可以打开「科学笔记」，每一条都值得看。</p>
+    </div>
+    <p class="start-foot">第一章—第三章 / 双结局</p>
+  </section>
+
+  <div id="notesHint" class="notes-hint hidden">
+    <span class="notes-hint__arrow">↗</span>
+    <div><b>右上角有「科学笔记」</b><br>建议每一条都看，里面有很多科普知识。</div>
+    <button id="dismissNotesHint" class="notes-hint__close" aria-label="关闭提示">×</button>
+  </div>
+
+  <div id="noteAlert" class="note-alert hidden">
+    <span class="note-alert__label">新科普笔记</span>
+    <b id="noteAlertTitle"></b>
+    <span class="note-alert__hint">点击右上角「科学笔记」查看</span>
+  </div>
+
+  <section id="storyScene" class="scene story-scene">
+    <div class="scene-art"></div>
+    <div class="vignette"></div>
+    <div class="dialogue-wrap">
+      <div class="speaker" id="speaker">旁白</div>
+      <div id="dialogue" class="dialogue">城市里一个平静的深夜。</div>
+      <div class="dialogue-footer">
+        <span id="lineCount">01 / 06</span>
+        <button id="nextBtn" class="gold-button">继续 <span>›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="terminalScene" class="scene terminal-scene hidden">
+    <div class="terminal-heading">
+      <div><div class="eyebrow">私人通信终端</div><h1 id="terminalTitle">收到传输</h1></div>
+      <div class="live-indicator"><i></i> 系统在线</div>
+    </div>
+    <div class="crt-frame">
+      <div class="crt-screen">
+        <div class="scanlines"></div>
+        <div id="terminalContent" class="terminal-content"></div>
+      </div>
+    </div>
+    <div class="terminal-footer">
+      <span id="terminalStatus">来源：露西 / 接收者：你</span>
+      <button id="terminalAction" class="crt-button">开始</button>
+    </div>
+  </section>
+
+  <section id="loveScene" class="love-scene hidden" aria-label="我爱你">
+    <div id="loveWord" class="love-word"></div>
+  </section>
+
+  <section id="chapterScene" class="scene chapter-scene hidden" data-bg="apartment">
+    <div class="chapter-art"></div>
+    <div class="chapter-shade"></div>
+    <div class="chapter-top">
+      <div><div class="eyebrow" id="chapterKicker">第二章</div><div class="chapter-place" id="chapterPlace">第二天 / 公寓</div></div>
+      <div class="chapter-time" id="chapterTime">20:12</div>
+    </div>
+
+    <div id="citySpots" class="city-spots hidden">
+      <button class="city-spot" data-city="busker"><span class="spot-icon">♪</span><span>街头乐手</span></button>
+      <button class="city-spot" data-city="bakery"><span class="spot-icon">◇</span><span>面包店橱窗</span></button>
+      <button class="city-spot" data-city="puddle"><span class="spot-icon">≈</span><span>水坑</span></button>
+    </div>
+
+    <button id="formBtn" class="chapter-action hidden">阅读同意书</button>
+
+    <div id="holdPrompt" class="hold-prompt hidden">
+      <button id="holdBtn">握住她的手</button>
+      <div class="hold-track"><span id="holdFill"></span></div>
+      <small>按住不放</small>
+    </div>
+
+    <div class="dialogue-wrap chapter-dialogue">
+      <div class="speaker" id="chapterSpeaker">旁白</div>
+      <div id="chapterDialogue" class="dialogue"></div>
+      <div class="dialogue-footer">
+        <span id="chapterLine">01 / 08</span>
+        <button id="chapterNext" class="gold-button">继续 <span>›</span></button>
+      </div>
+    </div>
+
+    <div id="doorCard" class="door-card hidden" aria-hidden="true">
+      <div class="door"><div class="door-plate"><span>情感评估</span><b>03 号房间</b></div><div class="door-handle"></div></div>
+    </div>
+    <div class="door-plate-overlay" aria-hidden="true"><span>情感评估</span><b>03 号房间</b></div>
+
+    <div id="chapterEnd" class="chapter-end hidden">
+      <div class="chapter-end-inner">
+        <p class="eyebrow">第二章 / 完成</p>
+        <h2>测量</h2>
+        <p>仪器已经在运行。</p>
+        <button id="enterRoomBtn" class="crt-button">进入 03 号房间</button>
+        <button id="endNotesBtn" class="quiet">打开科学笔记</button>
+      </div>
+    </div>
+
+    <div id="chapterImageOverlay" class="chapter-image-overlay hidden" role="dialog" aria-modal="true">
+      <div class="chapter-image-card">
+        <button id="chapterImageClose" class="chapter-image-close" aria-label="关闭图片">×</button>
+        <div class="chapter-image-frame"><img id="chapterImage" src="" alt=""></div>
+        <div class="chapter-image-foot">
+          <p id="chapterImageCaption"></p>
+          <button id="chapterImageNext" class="gold-button">继续 <span>›</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapter3Frame" class="chapter3-frame hidden" aria-label="第三章 NV 评估">
+    <iframe src="chapter3.html" title="第三章 NV 评估"></iframe>
+  </section>
+
+  <section id="formModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="form-card">
+      <button id="closeForm" class="close" aria-label="关闭同意书">×</button>
+      <p class="eyebrow">工作局 / 同意书</p>
+      <h2 id="formTitle">情感评估</h2>
+      <p class="form-lede">参与评估是晋升条件。受试者将在 03 号房间接受评估。</p>
+      <div class="form-grid">
+        <div><span>受试者</span><b>露西</b></div>
+        <div><span>仪器</span><b>NV 色心磁力计</b></div>
+        <div><span>主要观察量</span><b>荧光</b></div>
+        <div><span>主要测量量</span><b>磁场 / mT</b></div>
+        <div class="form-wide"><span>分类输出</span><b>情感指数 / %</b><em>模型：主管机构批准</em></div>
+      </div>
+      <p class="form-note">表格没有解释，前者如何变成后者。</p>
+      <div class="form-actions">
+        <button id="signForm" class="crt-button">签署同意书</button>
+        <button id="formLater" class="quiet">关闭</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="languageModal" class="modal language-modal hidden" role="dialog" aria-modal="true" aria-labelledby="languageTitle">
+    <div class="language-card">
+      <button id="closeLanguage" class="close" aria-label="关闭语言选择">×</button>
+      <p class="eyebrow">语言 / LANGUAGE</p>
+      <h2 id="languageTitle">选择语言</h2>
+      <div class="language-options">
+        <button class="lang-option active" data-lang="zh">中文</button>
+        <button class="lang-option" data-lang="en">English</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="settingsModal" class="modal settings-modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-card">
+      <button id="closeSettings" class="close" aria-label="关闭设置">×</button>
+      <p class="eyebrow">设置 / SETTINGS</p>
+      <h2 id="settingsTitle">声音</h2>
+      <div class="setting-row">
+        <label for="musicVolume">音乐音量</label>
+        <output id="musicVolumeOut">35%</output>
+      </div>
+      <input id="musicVolume" type="range" min="0" max="100" step="1" value="35">
+      <p class="setting-note">开始游戏后音乐才会播放。每段音乐播放完会自动循环，直到进入下一段剧情。</p>
+      <div class="setting-row setting-row--muted">
+        <span>中英文切换</span>
+        <small>正在细修，下一版开放</small>
+      </div>
+      <div class="settings-actions">
+        <button id="settingsDone" class="crt-button">完成</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="notesModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+    <div class="note-card">
+      <button id="closeNotes" class="close" aria-label="关闭笔记">×</button>
+      <div class="eyebrow">科学笔记 · BB84</div>
+      <h2 id="noteTitle">BB84 的轮廓</h2>
+      <p id="noteLede" class="note-lede"></p>
+      <div id="noteBody" class="note-body"></div>
+      <p id="noteSource" class="note-source"></p>
+      <div class="note-nav">
+        <button id="prevNote" class="quiet">← 上一条</button>
+        <span id="noteIndex"></span>
+        <button id="nextNote" class="quiet">下一条 →</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+  <audio id="bgm" loop preload="auto"></audio>
+</main>
+<script src="audio.js" defer></script>
+<script src="game.js" defer></script>
+<script src="chapter.js" defer></script>
+<script src="start.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('#enterRoomBtn').addEventListener('click', () => {
+    document.querySelector('#chapterScene').classList.add('hidden');
+    document.querySelector('#chapter3Frame').classList.remove('hidden');
+    const label = document.querySelector('#chapterLabel');
+    if (label) label.textContent = '· 第三章';
+    if (window.playTrack) window.playTrack('nv');
+  });
+});
+</script>
+</body>
+</html>
